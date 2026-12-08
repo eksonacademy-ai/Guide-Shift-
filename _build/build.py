@@ -1,6 +1,7 @@
 import random, html, os, sys, re
 from typing import NamedTuple
 OUT = sys.argv[1]
+SITE_URL = "https://www.guideshift.ltd/"
 EMAIL = "Cs@guideshift.ltd"
 CONTACT_RECIPIENTS = f"{EMAIL},cs@ucg.ae"
 GUIDESHIFT_FORM_KEY = os.environ.get("GUIDESHIFT_WEB3FORMS_KEY", "2da8afee-6686-4442-be5d-e2a029791b66").strip()
@@ -26,7 +27,7 @@ def F(t): return f'<mark class="fill">FILL: {t}</mark>'
 
 # ---------- brand and asset slots ----------
 BRAND_LOGO = '<img src="assets/images/logo-horizontal.png" alt="" width="960" height="167">'
-BRAND_LINK = f'<a class="brand" href="index.html" aria-label="GuideShift home">{BRAND_LOGO}</a>'
+BRAND_LINK = f'<a class="brand" href="./" aria-label="GuideShift home">{BRAND_LOGO}</a>'
 
 def slot(name, alt, w, h, cls="", eager=False, label="Image coming soon"):
     """A picture slot. Drop the file with this exact name into assets/images/ and it appears. Until then a branded placeholder shows."""
@@ -89,11 +90,12 @@ PAGE_TMPL = r"""<!DOCTYPE html>
 <meta name="theme-color" content="#F4F5F6">
 %%FORMS_META%%
 <link rel="canonical" href="%%CANON%%">
+%%HOME_REDIRECT%%
 <meta property="og:title" content="%%TITLE%%">
 <meta property="og:description" content="%%DESC%%">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GuideShift">
-<meta property="og:image" content="https://guideshift.ltd/assets/share.png">
+<meta property="og:image" content="%%SITE_URL%%assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -116,11 +118,11 @@ PAGE_TMPL = r"""<!DOCTYPE html>
 </main>
 <footer class="site"><div class="wrap">
 <div class="fcols">
-<div><a class="brand" href="index.html" aria-label="GuideShift home"><img src="assets/images/logo-horizontal-light.png" alt="" width="960" height="167"></a>
+<div><a class="brand" href="./" aria-label="GuideShift home"><img src="assets/images/logo-horizontal-light.png" alt="" width="960" height="167"></a>
 <p style="margin-top:16px;max-width:36ch">Step-by-step work instructions on headsets, phones and tablets, with a live expert one call away.</p>
 <p>Email: <a href="mailto:%%EMAIL%%">%%EMAIL%%</a><br>%%OFFICE%%<br><a href="%%LI%%">LinkedIn</a></p>
 </div>
-<div><h4>Product</h4><ul><li><a href="platform.html">Platform</a></li><li><a href="platform.html#devices">Devices</a></li><li><a href="index.html#industries">Industries</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="security.html">Security and compliance</a></li><li><a href="platform.html#specs">Technical specifications</a></li><li><a href="pricing.html#downloads">Downloads</a></li></ul></div>
+<div><h4>Product</h4><ul><li><a href="platform.html">Platform</a></li><li><a href="platform.html#devices">Devices</a></li><li><a href="./#industries">Industries</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="security.html">Security and compliance</a></li><li><a href="platform.html#specs">Technical specifications</a></li><li><a href="pricing.html#downloads">Downloads</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="partners.html">Our partners</a></li><li><a href="contact.html">Contact us</a></li></ul><h4 style="margin-top:18px">Moving from D365</h4><ul><li><a href="migration.html">D365 Guides migration</a></li><li><a href="migration.html#faq">FAQ</a></li></ul></div>
 <div><h4>Get started</h4><ul><li><a href="contact.html#trial">14-day free trial</a></li><li><a href="contact.html#book">Book a demo</a></li><li><a href="contact.html">Ask for a quote</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of service</a></li><li><a href="cookies.html">Cookies</a></li></ul></div>
 </div>
@@ -136,9 +138,19 @@ def page(fname, title, desc, body, current=None, draft=False):
     form_meta = ""
     if FORM_KEYS and fname in ("contact.html", "partners.html"):
         form_meta = f'<meta name="web3forms-keys" content="{html.escape(FORM_KEYS, quote=True)}">'
-    canon = "https://guideshift.ltd/" + ("" if fname == "index.html" else fname)
+    is_home = fname == "index.html"
+    canon = SITE_URL + ("" if is_home else fname)
+    home_redirect = r"""<script>
+const homeUrl = new URL(location.href);
+const homePath = homeUrl.pathname.replace(/\/index(?:\.html)?$/, "/");
+if (homeUrl.protocol !== "file:" && homePath !== homeUrl.pathname) {
+    homeUrl.pathname = homePath;
+    location.replace(homeUrl);
+}
+</script>""" if is_home else ""
     draftbar = '<div class="draftbar">Draft for legal review. Do not publish this page until it has been checked.</div>\n' if draft else ""
     doc = (PAGE_TMPL.replace("%%TITLE%%", title).replace("%%DESC%%", html.escape(desc)).replace("%%CANON%%", canon)
+           .replace("%%SITE_URL%%", SITE_URL).replace("%%HOME_REDIRECT%%", home_redirect)
            .replace("%%DRAFT%%", draftbar).replace("%%BRAND_LOGO%%", BRAND_LOGO)
            .replace("%%BRAND_LINK%%", BRAND_LINK).replace("%%NAV%%", nav).replace("%%BODY%%", body)
            .replace("%%FORMS_META%%", form_meta).replace("%%EMAIL%%", EMAIL).replace("%%OFFICE%%", OFFICE).replace("%%LI%%", LINKEDIN))
@@ -323,7 +335,7 @@ def industry_page(industry):
     steps = "".join(f"<li>{step}</li>" for step in industry.workflow)
     return f"""
 <section class="band industry-hero"><div class="wrap">
-<nav class="industry-breadcrumb" aria-label="Breadcrumb"><a href="index.html#industries">Industries</a> <span aria-hidden="true">/</span> <span aria-current="page">{industry.name}</span></nav>
+<nav class="industry-breadcrumb" aria-label="Breadcrumb"><a href="./#industries">Industries</a> <span aria-hidden="true">/</span> <span aria-current="page">{industry.name}</span></nav>
 <div class="industry-intro">
 <div><h1>{industry.headline}</h1>
 <div class="btns"><a class="btn pri" href="contact.html#book">Book a demo</a></div></div>
@@ -1041,10 +1053,10 @@ cookies = f'''
 page("cookies.html", "GuideShift Cookies", "GuideShift's website does not use tracking cookies.", cookies, None)
 
 # 404
-page("404.html", "Page not found | GuideShift", "Page not found.", '''<section class="hero pagehero"><div class="wrap"><h1>Page not found</h1><p class="lead">That page has moved or does not exist.</p><div class="btns"><a class="btn pri" href="index.html">Go to the home page</a></div><img src="assets/images/logo-full.png" alt="GuideShift" width="1305" height="1295" style="width:180px;height:auto;margin-top:36px"></div></section>''')
+page("404.html", "Page not found | GuideShift", "Page not found.", '''<section class="hero pagehero"><div class="wrap"><h1>Page not found</h1><p class="lead">That page has moved or does not exist.</p><div class="btns"><a class="btn pri" href="./">Go to the home page</a></div><img src="assets/images/logo-full.png" alt="GuideShift" width="1305" height="1295" style="width:180px;height:auto;margin-top:36px"></div></section>''')
 
-open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: https://guideshift.ltd/sitemap.xml\n")
+open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
 urls = ["", "platform.html", "migration.html", "pricing.html", "security.html", "about.html", "contact.html", "partners.html", "privacy.html", "terms.html", "cookies.html"]
 urls.extend(industry.href for industry in INDUSTRIES)
-open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>https://guideshift.ltd/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE_URL}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 print("ok")
