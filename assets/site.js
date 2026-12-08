@@ -173,47 +173,6 @@
     });
   }
 
-  /* Billing selection and monthly cost comparison. */
-  var billing = document.querySelector('.billing-switch');
-  var users = document.getElementById('c-users');
-  var remote = document.getElementById('c-ra');
-  var prices = Array.from(document.querySelectorAll('.plan-rate'));
-  var money = function (value) { return '$' + value.toLocaleString('en-US'); };
-  function updatePricing() {
-    var period = billing.querySelector('input:checked').value;
-    prices.forEach(function (plan) {
-      var previous = money(Number(plan.dataset[period + 'Reference']));
-      var reference = plan.querySelector('.reference-price');
-      reference.textContent = previous;
-      reference.setAttribute('aria-label', 'Previous price ' + previous);
-      plan.querySelector('.price').textContent = money(Number(plan.dataset[period]));
-      plan.nextElementSibling.textContent = 'per seat per month, billed ' + period;
-    });
-    if (!users || !remote) return;
-    var active = Math.max(0, Math.floor(users.valueAsNumber) || 0);
-    remote.max = active;
-    var remoteCount = Math.max(0, Math.floor(remote.valueAsNumber) || 0);
-    if (remoteCount > active) remote.value = remoteCount = active;
-    var microsoft = (active + remoteCount) * 65;
-    var guideshift = active * Number(prices[0].dataset[period]);
-    var difference = microsoft - guideshift;
-    document.getElementById('c-ms').textContent = money(microsoft);
-    document.getElementById('c-gs').textContent = money(guideshift);
-    document.getElementById('c-save').textContent = difference > 0
-      ? 'GuideShift is ' + money(difference) + ' less per month, or ' + money(difference * 12) + ' per year.'
-      : difference < 0
-        ? 'GuideShift is ' + money(-difference) + ' more per month in this estimate.'
-        : 'Both estimates are the same.';
-  }
-  if (billing) {
-    billing.addEventListener('change', updatePricing);
-    if (users && remote) {
-      users.addEventListener('input', updatePricing);
-      remote.addEventListener('input', updatePricing);
-    }
-    updatePricing();
-  }
-
   /* Enquiries share Web3Forms delivery and an email option. */
   var dateInput = document.getElementById('demo-date');
   var timeInput = document.getElementById('demo-time');

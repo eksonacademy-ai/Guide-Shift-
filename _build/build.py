@@ -1,4 +1,6 @@
 import random, html, os, sys, re
+from base64 import b64encode
+from pathlib import Path
 from typing import NamedTuple
 OUT = sys.argv[1]
 SITE_URL = "https://www.guideshift.ltd/"
@@ -170,33 +172,27 @@ CTA = f'''<section class="cta band"><div class="wrap">
 </div></section>'''
 
 RATES = {
-    "essential": {"yearly": (75, 105), "monthly": (85, 110)},
-    "professional": {"yearly": (99, 130), "monthly": (110, 140)},
+    "guideshift": 75,
+    "remote-assist": 65,
+    "backup-services": 25,
 }
 
-def plan_price(plan):
-    yearly, yearly_reference = RATES[plan]["yearly"]
-    monthly, monthly_reference = RATES[plan]["monthly"]
-    return (f'<div class="plan-rate" data-yearly="{yearly}" data-monthly="{monthly}" '
-            f'data-yearly-reference="{yearly_reference}" data-monthly-reference="{monthly_reference}">'
-            f'<span class="reference-label">Was <s class="reference-price" aria-label="Previous price ${yearly_reference}">${yearly_reference}</s></span>'
-            f'<span class="price">${yearly}</span></div>'
-            '<div class="unit billing-unit">per seat per month, billed yearly</div>')
-
-PLANS = f'''<p class="pricing-offer"><strong>Limited offer</strong> on Essential and Professional</p>
-<fieldset class="billing-switch"><legend>Billing period</legend>
-<label><input type="radio" name="billing" value="yearly" checked><span>Yearly</span></label>
-<label><input type="radio" name="billing" value="monthly"><span>Monthly</span></label>
-</fieldset><div class="plans">
-<div class="plan"><h3>Essential</h3>{plan_price("essential")}
-<ul class="ticks"><li>Guide Studio browser authoring</li><li>Guide Player on headsets, phones and tablets</li><li>Run history and analytics</li><li>Printable QR anchors</li><li>Free import of Dynamics 365 Guides</li><li>Email support</li></ul>
-<a class="btn sec" href="contact.html#trial">Start free trial</a></div>
-<div class="plan pop"><span class="tag">Most popular</span><h3>Professional</h3>{plan_price("professional")}
-<ul class="ticks"><li><b>Everything in Essential</b></li><li>Remote Assist: live video with an expert</li><li>Drawing and file sharing during calls</li><li>Guided migration assessment and written plan</li><li>Priority help during rollout</li></ul>
-<a class="btn pri" href="contact.html#trial">Start free trial</a></div>
-<div class="plan"><h3>Enterprise</h3><div class="price">Custom</div><div class="unit">quoted per contract, site licence available</div>
-<ul class="ticks"><li><b>Everything in Professional</b></li><li>Hosting to your security policy</li><li>Custom XR training and 3D production</li><li>Volume pricing for large teams</li><li>A named contact</li></ul>
-<a class="btn sec" href="contact.html">Ask for a quote</a></div>
+PLANS = f'''<div class="plans">
+<article class="plan" id="price-guideshift"><h3>GuideShift</h3>
+<div class="price">${RATES['guideshift']}</div><div class="unit">per user / month</div>
+<p>Create and run step-by-step work instructions.</p>
+<ul class="ticks"><li>Guide Studio browser authoring</li><li>Guide Player on headsets, phones and tablets</li><li>Training analytics and printable QR anchors</li><li>Free Dynamics 365 Guides import</li></ul>
+<a class="btn pri" href="contact.html#trial">Start free trial</a></article>
+<article class="plan" id="price-remote-assist"><h3>Remote Assist</h3>
+<div class="price">${RATES['remote-assist']}</div><div class="unit">per user / month</div>
+<p>Get a live expert on the call when your team needs help.</p>
+<ul class="ticks"><li>Live video and voice from the technician’s point of view</li><li>On-screen annotations, photos and file sharing</li><li>Call recording for later review</li></ul>
+<a class="btn sec" href="contact.html#message">Ask about Remote Assist</a></article>
+<article class="plan" id="price-backup-services"><h3>Backup Services</h3>
+<div class="price">${RATES['backup-services']}</div><div class="unit">one-time service fee</div>
+<p>Keep a backup of your existing Dynamics 365 Guides content.</p>
+<ul class="ticks"><li>Archive your exported guide files</li><li>Preserve a copy before you migrate</li></ul>
+<a class="btn sec" href="contact.html#message">Ask about backups</a></article>
 </div>'''
 
 class Industry(NamedTuple):
@@ -484,9 +480,9 @@ index = f'''
 
 
 <section class="band alt"><div class="wrap">
-<div class="sechead"><h2>Simple plans, per seat</h2><p class="lead">A seat is one named person with a login. Trainees sign in with a QR badge and are free. 14-day free trial, no credit card.</p></div>
+<div class="sechead"><h2>GuideShift pricing</h2><p class="lead">Get guided work instructions, live expert support, or help backing up your existing guides.</p></div>
 {PLANS}
-<p class="cap" style="margin-top:18px">Prices in US dollars. <a href="pricing.html#compare">Compare monthly costs</a></p>
+<p class="cap" style="margin-top:18px">All prices in USD. <a href="pricing.html">View pricing details</a></p>
 </div></section>
 {CTA}'''
 page("index.html", "GuideShift | Work instructions on every headset",
@@ -539,7 +535,7 @@ platform = f'''
  ["Runs on Meta Quest 3 / 3S, HoloLens 2, Pico, Magic Leap, other OpenXR headsets, and Android phones and tablets", "Printed QR anchoring: print at 100%, check the size, place it on the machine", "Downloaded guides keep working offline; runs sync when the device reconnects", "Sign in with a QR badge or a personal code, never a typed password", "Drafts stay with authors and managers until published"],
  shot("guide-player-quest.webp", "Illustrated headset view of a pump with a spatial step card", 1088, 608, "Illustrated view of an operator following a guide."), rev=True)}
 {module("assist", "Remote Assist: an expert one call away", "When a technician is stuck, an expert sees exactly what they see and guides them through it.",
- ["Live video and voice from the technician's view", "Arrows, circles and notes drawn in the technician's space", "Freeze the picture, send a photo, share files", "Record the call for later review", "Works on every supported headset, phone and tablet", "Included in Professional and Enterprise; mix plans so only the people who need it pay for it"],
+ ["Live video and voice from the technician's view", "Arrows, circles and notes drawn in the technician's space", "Freeze the picture, send a photo, share files", "Record the call for later review", "Works on every supported headset, phone and tablet", f"Available separately for ${RATES['remote-assist']} per user per month"],
  shot("remote-assist-call.webp", "An expert drawing an arrow on a technician's live view during a Remote Assist call", 1600, 900, "Illustrated Remote Assist call with a live-view annotation."))}
 {module("analytics", "Training and analytics", "Every guided run is recorded, so managers can sign people off and authors can fix the steps where people struggle.",
  ["Trainees without accounts: add them one by one, from existing accounts or a CSV file; each gets a QR badge", "Step-by-step run records with sign-off", "CSV export for audits and certification", "Runs over time, where people struggle, and whether each guide is headset-ready"],
@@ -584,7 +580,7 @@ platform = f'''
 ("Hosting", "Hosted by GuideShift in an isolated workspace, or on your own servers with one Docker install that runs with no internet access."),
 ("Sign-in on headsets", "QR badge or personal code, never a typed password. No default passwords; accounts lock after repeated wrong attempts."),
 ("Data export", "Guides as versioned JSON plus glTF; run records as CSV."),
-("Compliance", "GDPR compliant. SOC 2 Type II report available under NDA.")])}
+("Compliance", "GDPR compliant.")])}
 </div></section>
 
 
@@ -636,14 +632,14 @@ migration = f'''
 <div class="g3">
 <div class="card"><h3 style="color:#fff">What did not migrate?</h3><p>Ask for the list. GuideShift gives you an import report for every guide.</p></div>
 <div class="card"><h3 style="color:#fff">What format do my guides leave in?</h3><p>GuideShift stores guides as versioned JSON and glTF that you can read without us.</p></div>
-<div class="card"><h3 style="color:#fff">Can it run on our own servers?</h3><p>GuideShift can, on every plan, with no internet access needed.</p></div>
+<div class="card"><h3 style="color:#fff">Can it run on our own servers?</h3><p>GuideShift can run on your own servers with no internet access needed.</p></div>
 </div>
 </div></section>
 
 <section class="band"><div class="wrap split">
-<div><h2>Migration help on every plan</h2>
-<p class="lead" style="margin-top:14px">Importing is free on every plan. Professional and Enterprise add a guided migration assessment and a written plan, and our team can polish content for you.</p>
-<ul class="ticks"><li>Guide library builds and polishing, quoted on request</li><li>3D model creation and optimisation for other headsets</li><li>Guide Backup of your current D365 content as a one-time add-on</li></ul>
+<div><h2>Help with your migration</h2>
+<p class="lead" style="margin-top:14px">Import your Dynamics 365 guides for free. Our team can also help assess your guide library and plan the move.</p>
+<ul class="ticks"><li>Guide library builds and polishing, quoted on request</li><li>3D model creation and optimisation for other headsets</li><li><a href="pricing.html#price-backup-services">Backup Services</a> for your existing Dynamics 365 Guides content</li></ul>
 <div class="btns"><a class="btn pri" href="contact.html">Book a migration assessment</a></div></div>
 <div class="card" id="faq"><h3>FAQ</h3>{faq([
 ("Do you need our Microsoft credentials?", "No. The exported file is all that reaches us."),
@@ -651,7 +647,7 @@ migration = f'''
 ("How long does it take?", "The import itself is quick. The whole move depends on how many guides you have and how much refinement you want; the assessment scopes it."),
 ("Can you pull straight from our D365 tenant?", "Not yet; it is on the roadmap. File import works today."),
 ("Can we keep our HoloLens 2 headsets?", "Yes. Guide Player and Remote Assist run on them."),
-("What does migration cost?", "Importing is free on every plan. Guide Backup and content polishing are quoted on request.")])}</div>
+("What does migration cost?", f"Importing guides is free. Backup Services costs ${RATES['backup-services']} as a one-time fee. Content polishing is quoted on request.")])}</div>
 </div></section>
 {CTA}'''
 page("migration.html", "Dynamics 365 Guides Migration", "Move your Dynamics 365 Guides library to GuideShift before 31 December 2026. Free import, an import report for every guide, and your HoloLens 2 headsets stay in service.", migration, "migration.html")
@@ -659,63 +655,46 @@ page("migration.html", "Dynamics 365 Guides Migration", "Move your Dynamics 365 
 # ---------- pricing ----------
 pricing = f'''
 <section class="hero pagehero"><div class="wrap">
-<h1>Simple plans, per seat</h1>
-<p class="lead">Every plan includes the browser studio, the headset app, QR anchoring, run history and analytics, free D365 import, and the choice of cloud or on-premises hosting. Try it free for 14 days with your own content, no credit card.</p>
+<h1>GuideShift pricing</h1>
+<p class="lead">Choose guided work instructions, live expert support, and backup services for your workforce.</p>
 </div></section>
-<section class="band"><div class="wrap">
+<section class="band pricing-band" aria-label="Products and services"><div class="wrap">
 {PLANS}
-<p class="cap" style="margin-top:18px">Prices in US dollars, per seat per month. Pricing as of December 2026.</p>
-</div></section>
-<section class="band" id="compare"><div class="wrap">
-<div class="sechead"><h2>Compare monthly costs</h2><p class="lead">Enter your active users and the people who need Remote Assist. GuideShift adds no separate Remote Assist fee in this estimate.</p></div>
-<div class="split" style="align-items:start">
-<div class="card">
-<div class="f"><label for="c-users">Active users</label><input id="c-users" type="number" min="0" step="1" value="15" inputmode="numeric"></div>
-<div class="f" style="margin-top:14px"><label for="c-ra">Remote Assist</label><input id="c-ra" type="number" min="0" max="15" step="1" value="3" inputmode="numeric"></div>
-<p class="formnote" style="margin-top:14px">Microsoft estimate: $65 per active user plus $65 per Remote Assist user. GuideShift uses the selected Essential billing rate and adds $0 for Remote Assist.</p>
-</div>
-<div class="card dark" aria-live="polite"><p>Microsoft, per month</p><div class="price" id="c-ms">$1,170</div>
-<p style="margin-top:22px">GuideShift, per month</p><div class="price" id="c-gs">$1,125</div>
-<p style="margin-top:22px;color:#fff;font-weight:600" id="c-save">GuideShift is $45 less per month, or $540 per year.</p></div>
-</div>
+<p class="cap" style="margin-top:18px">All prices in USD.</p>
 </div></section>
 <section class="band" id="downloads"><div class="wrap">
 <div class="sechead"><h2>Take it to your team</h2><p class="lead">Download the one-pager and pricing sheet to share with your manager, IT and purchasing.</p></div>
 <div class="g2">
 <a class="card" style="text-decoration:none;color:inherit" href="downloads/GuideShift-Sales-One-Pager.pdf"><h3>GuideShift one-pager (PDF)</h3><p>What GuideShift does, the modules, devices and hosting options on one page.</p><span class="btn sec">Download</span></a>
-<a class="card" style="text-decoration:none;color:inherit" href="downloads/GuideShift-Pricing-Sheet.pdf"><h3>Pricing sheet (PDF)</h3><p>Compare yearly and monthly rates for Essential and Professional.</p><span class="btn sec">Download</span></a>
+<a class="card" style="text-decoration:none;color:inherit" href="downloads/GuideShift-Pricing-Sheet.pdf"><h3>Pricing sheet (PDF)</h3><p>Prices and features for GuideShift, Remote Assist and Backup Services.</p><span class="btn sec">Download</span></a>
 </div></div></section>
 <section class="band"><div class="wrap" style="max-width:860px">
 <h2 style="margin-bottom:18px">Pricing questions</h2>{faq([
 ("What counts as a seat?", "One named person with a login: an Operator, Author or Manager. Trainees who sign in on a headset with a QR badge are free and unlimited."),
 ("Is there a free trial?", "Yes, 14 days with your own content, no credit card."),
-("How is the comparison calculated?", "The estimate uses the Essential rate for active users and shows no separate GuideShift Remote Assist fee."),
-("Is on-premises hosting extra?", "No. Every plan can run hosted by GuideShift or on your own servers."),
-("Is there volume pricing?", "Yes, on Enterprise. Talk to the team for a quote."),
-("Is the D365 import charged?", "No. Importing D365 guides is free on every plan.")])}
+("Where can GuideShift be hosted?", "Choose GuideShift hosting or run GuideShift on your own servers."),
+("Is the D365 import charged?", "Importing Dynamics 365 guides into GuideShift is free.")])}
 </div></section>
 {CTA}'''
-page("pricing.html", "GuideShift Pricing", "Essential from $75 and Professional from $99 per seat per month, Enterprise on quote. Trainees free, D365 import free, cloud or on-premises on every plan, 14-day free trial.", pricing, "pricing.html")
+page("pricing.html", "GuideShift Pricing", f"GuideShift at ${RATES['guideshift']} and Remote Assist at ${RATES['remote-assist']} per user per month. Backup Services at ${RATES['backup-services']} as a one-time fee. All prices in USD.", pricing, "pricing.html")
 
 # ---------- security ----------
 security = f'''
 <section class="hero pagehero"><div class="wrap">
 <h1>Security and compliance</h1>
-<p class="lead">GuideShift is GDPR compliant, with a SOC 2 Type II report available under NDA. You choose where your data lives on every plan, and your guides stay readable without us.</p>
-<div class="trust"><span class="chip ok">GDPR compliant</span><span class="chip ok">SOC 2 Type II</span><span class="chip ok">On-premises option</span><span class="chip ok">Works offline</span></div>
+<p class="lead">GuideShift is GDPR compliant. You choose where your data lives, and your guides stay readable without us.</p>
+<div class="trust"><span class="chip ok">GDPR compliant</span><span class="chip ok">On-premises option</span><span class="chip ok">Works offline</span></div>
 </div></section>
 <section class="band"><div class="wrap">
 <div class="g2">
 <div class="card"><div class="badge"><div class="seal">GDPR</div><div><h3>GDPR compliant</h3>
 <p>GuideShift processes personal data in line with the EU General Data Protection Regulation. We collect only what the product needs to work, such as user names, sign-ins and training records.</p>
 <ul class="ticks"><li>Data processing agreement available for customers</li><li>Export or delete your data on request</li><li>On-premises installs keep all personal data on your network</li></ul></div></div></div>
-<div class="card"><div class="badge"><div class="seal">SOC 2</div><div><h3>SOC 2 Type II</h3>
-<p>GuideShift has a SOC 2 Type II report covering the controls that protect customer data.</p>
-<ul class="ticks"><li>SOC 2 Type II report available under NDA</li><li>Each hosted customer works in an isolated workspace</li></ul></div></div></div>
+<div class="card"><h3>Workspace isolation</h3><p>GuideShift gives each hosted customer an isolated workspace.</p></div>
 </div>
 </div></section>
 <section class="band alt"><div class="wrap">
-<div class="sechead"><h2>Your servers or ours, on every plan</h2><p class="lead">Hosting is your choice on Essential, Professional and Enterprise alike.</p></div>
+<div class="sechead"><h2>Cloud or on-premises hosting</h2><p class="lead">Choose GuideShift hosting or deploy on your own network.</p></div>
 <div class="g2">
 <div class="card"><h3>Hosted by GuideShift</h3><p>We run it and keep it up to date; you only install the headset app. Each workspace is kept apart from every other.</p></div>
 <div class="card dark"><h3>On your own servers</h3><p>One Docker install on your network. It works with no internet access, so nothing leaves the site. Built for sites with strict data rules.</p></div>
@@ -732,10 +711,10 @@ security = f'''
 </div>
 </div></section>
 <section class="cta band"><div class="wrap">
-<div><h2>Need our security documentation?</h2><p>Ask for our SOC 2 Type II report (under NDA), data processing agreement or an on-premises architecture call.</p></div>
+<div><h2>Need our security documentation?</h2><p>Ask for our data processing agreement or schedule a call about on-premises deployment.</p></div>
 <div class="btns" style="margin:0"><a class="btn pri" href="contact.html">Contact us</a></div>
 </div></section>'''
-page("security.html", "GuideShift Security", "GuideShift is GDPR compliant with a SOC 2 Type II report available under NDA. Cloud or on-premises on every plan, offline operation, password-free headset sign-in, and no lock-in.", security, "security.html")
+page("security.html", "GuideShift Security", "GuideShift is GDPR compliant. Choose cloud or on-premises hosting, with offline operation, password-free headset sign-in, and data export.", security, "security.html")
 
 # ---------- contact ----------
 contact = f"""
@@ -770,6 +749,22 @@ contact = f"""
 page("contact.html", "Contact GuideShift", "Start a 14-day free trial of GuideShift, book a demo or ask for a quote. Email Cs@guideshift.ltd.", contact, "contact.html")
 
 # ---------- partners ----------
+STRATEGIC_PARTNERS = [
+    ("HP", "hp", "https://www.hp.com/", 54, 54),
+    ("Microsoft", "microsoft", "https://www.microsoft.com/", 168, 36),
+    ("Magic Leap", "magic-leap", "https://www.magicleap.com/", 168, 34),
+    ("Meta Quest", "meta-quest", "https://www.meta.com/quest/", 186, 24),
+]
+
+def strategic_partner_card(name, file_name, url, width, height):
+    artwork = Path(__file__).with_name("partner-logos") / f"{file_name}.svg"
+    logo = b64encode(artwork.read_bytes()).decode("ascii")
+    return (f'<li><a href="{url}" style="display:grid;place-items:center;min-height:108px">'
+            f'<img src="data:image/svg+xml;base64,{logo}" alt="{name}" width="{width}" height="{height}" '
+            'style="max-width:100%;height:auto" decoding="async"></a></li>')
+
+strategic_partner_cards = "\n".join(strategic_partner_card(*partner) for partner in STRATEGIC_PARTNERS)
+
 partners = f'''
 <section class="hero pagehero"><div class="wrap partner-hero">
 <div>
@@ -805,13 +800,10 @@ partners = f'''
 </div>
 </div></section>
 
-<section class="band" aria-labelledby="ecosystem-title"><div class="wrap">
-<div class="sechead"><h2 id="ecosystem-title">Technology ecosystem</h2><p class="lead">Platforms and hardware to consider when planning a GuideShift rollout.</p></div>
+<section class="band" id="strategic-partners" aria-labelledby="strategic-partners-title"><div class="wrap">
+<div class="sechead"><h2 id="strategic-partners-title">Strategic partners</h2></div>
 <ul class="technology-grid">
-<li><a href="migration.html"><strong>Microsoft</strong><span>Dynamics 365 Guides migration and HoloLens 2</span></a></li>
-<li><a href="platform.html#quest"><strong>Meta Quest</strong><span>Guide Player on Quest 3 and 3S</span></a></li>
-<li><a href="platform.html#browser"><strong>HP</strong><span>Browser-based authoring on compatible workstations</span></a></li>
-<li><a href="platform.html#magicleap"><strong>Magic Leap</strong><span>Spatial guides on enterprise AR hardware</span></a></li>
+{strategic_partner_cards}
 </ul>
 </div></section>
 
