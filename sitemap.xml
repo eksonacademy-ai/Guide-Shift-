@@ -1,15 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://guideshift.ltd/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://guideshift.ltd/partners.html</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
+<url><loc>https://guideshift.ltd/</loc></url>
+<url><loc>https://guideshift.ltd/platform.html</loc></url>
+<url><loc>https://guideshift.ltd/migration.html</loc></url>
+<url><loc>https://guideshift.ltd/pricing.html</loc></url>
+<url><loc>https://guideshift.ltd/security.html</loc></url>
+<url><loc>https://guideshift.ltd/about.html</loc></url>
+<url><loc>https://guideshift.ltd/contact.html</loc></url>
+<url><loc>https://guideshift.ltd/partners.html</loc></url>
+<url><loc>https://guideshift.ltd/privacy.html</loc></url>
+<url><loc>https://guideshift.ltd/terms.html</loc></url>
+<url><loc>https://guideshift.ltd/cookies.html</loc></url>
+<url><loc>https://guideshift.ltd/industry-automotive.html</loc></url>
+<url><loc>https://guideshift.ltd/industry-manufacturing.html</loc></url>
+<url><loc>https://guideshift.ltd/industry-aerospace.html</loc></url>
+<url><loc>https://guideshift.ltd/industry-medical.html</loc></url>
+<url><loc>https://guideshift.ltd/industry-agriculture.html</loc></url>
+<url><loc>https://guideshift.ltd/industry-semiconductor.html</loc></url>
+<url><loc>https://guideshift.ltd/industry-printing.html</loc></url>
+<url><loc>https://guideshift.ltd/industry-data-centers.html</loc></url>
 </urlset>

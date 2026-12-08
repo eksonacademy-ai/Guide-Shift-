@@ -1,445 +1,233 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GuideShift | Continue Your Dynamics 365 Guides Library</title>
-<meta name="description" content="GuideShift continues and extends your Dynamics 365 Guides library: no-cost import, browser authoring, Quest, HoloLens 2 and PICO support, with an in-house engineering and 3D team.">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<title>GuideShift | Work instructions on every headset</title>
+<meta name="description" content="Step-by-step work instructions on Meta Quest 3, HoloLens 2, Pico, Magic Leap and Android. Create guided procedures and call an expert with Remote Assist.">
 <meta name="theme-color" content="#F4F5F6">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://snap.licdn.com; style-src 'self'; img-src 'self' data: https://px.ads.linkedin.com https://www.linkedin.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://px.ads.linkedin.com https://www.linkedin.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 
 <link rel="canonical" href="https://guideshift.ltd/">
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="favicon.svg?v=2">
-
+<meta property="og:title" content="GuideShift | Work instructions on every headset">
+<meta property="og:description" content="Step-by-step work instructions on Meta Quest 3, HoloLens 2, Pico, Magic Leap and Android. Create guided procedures and call an expert with Remote Assist.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://guideshift.ltd/">
 <meta property="og:site_name" content="GuideShift">
-<meta property="og:title" content="GuideShift: your Dynamics 365 Guides library, continued">
-<meta property="og:description" content="Import your D365 guides, edit them in the browser, run them on headsets, tablets and phones.">
-<meta property="og:image" content="https://guideshift.ltd/assets/og-image.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A technician wearing a headset follows a step-by-step instruction shown beside a pump, anchored by a printed QR code">
-<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://guideshift.ltd/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://guideshift.ltd/assets/og-image.jpg">
-<meta name="twitter:image:alt" content="A technician wearing a headset follows a step-by-step instruction shown beside a pump, anchored by a printed QR code">
-<meta name="twitter:title" content="GuideShift: your Dynamics 365 Guides library, continued">
-<meta name="twitter:description" content="Import your D365 guides, edit them in the browser, run them on headsets, tablets and phones.">
-
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/hero.webp" as="image" type="image/webp" fetchpriority="high">
-<script src="assets/js/preload.js?v=19"></script>
-<link rel="stylesheet" href="assets/css/style.css?v=19">
-<link rel="stylesheet" href="assets/css/sections.css?v=19">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How do our existing guides get into GuideShift?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Export them from Dynamics 365 as .guide files and upload them to the studio. You receive an import report that lists anything needing review. We never ask for your Microsoft credentials."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How long does a migration take?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The import itself is quick. The overall timeline depends on how many guides you have and how much you want refined. We scope it in a short assessment and give you a written plan."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will anything be lost or changed?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Nothing is deleted. Items that cannot be reproduced exactly are flagged in the report, and our team resolves them with you."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which devices can we use?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Meta Quest 3, HoloLens 2, PICO 4 Enterprise and Magic Leap headsets, as well as tablets and mobile phones. Existing HoloLens 2 devices stay in service."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What about our 3D models and media?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "They travel with the guide. Where a model needs optimising for another headset, our 3D artists handle it."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can you create XR training or new content for us?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. We design and build XR training, 3D assets and complete guide libraries as a service, alongside the platform."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How is GuideShift priced?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "GuideShift is $75 per user per month. Remote Assist is sold separately at $65 per user per month, and Guide Backup for your current guides is $25 per month. For large teams or custom XR work, contact us for a quote."
-      }
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://guideshift.ltd/#organization",
-      "name": "GuideShift",
-      "url": "https://guideshift.ltd/",
-      "logo": "https://guideshift.ltd/assets/logo-mark.svg",
-      "email": "Cs@guideshift.ltd",
-      "contactPoint": [
-        {
-          "@type": "ContactPoint",
-          "contactType": "sales",
-          "email": "Cs@guideshift.ltd",
-          "availableLanguage": [
-            "English"
-          ]
-        }
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://guideshift.ltd/#website",
-      "url": "https://guideshift.ltd/",
-      "name": "GuideShift",
-      "inLanguage": "en",
-      "publisher": {
-        "@id": "https://guideshift.ltd/#organization"
-      }
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://guideshift.ltd/#software",
-      "name": "GuideShift",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web, Meta Quest, HoloLens 2, PICO, Magic Leap, tablets and phones",
-      "description": "Import Dynamics 365 Guides, edit them in the browser and run them on headsets, tablets and phones.",
-      "url": "https://guideshift.ltd/",
-      "publisher": {
-        "@id": "https://guideshift.ltd/#organization"
-      },
-      "offers": [
-        {
-          "@type": "Offer",
-          "priceCurrency": "USD",
-          "price": 75,
-          "url": "https://guideshift.ltd/#pricing",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 75,
-            "priceCurrency": "USD",
-            "unitText": "user per month"
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
+<script>(function(){try{if(sessionStorage.getItem('gs-pl')){document.documentElement.className+=' pl-skip';}else{sessionStorage.setItem('gs-pl','1');}}catch(e){}window.__plStart=Date.now();})();</script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div id="preloader" class="preloader" aria-hidden="true">
-  <div class="pl-inner">
-    <svg class="pl-mark" viewBox="0 0 120 84" focusable="false"><rect x="14" y="29" width="10" height="28" rx="4.5" fill="#183B48"/><rect x="96" y="29" width="10" height="28" rx="4.5" fill="#183B48"/><path d="M29 31C29 21 37 16.5 47 15.5h26C83 16.5 91 21 91 31v21c0 14-10 19-19 15-6-2.5-8-9.5-12-9.5S54 64.500 48 67c-9 4-19-1-19-15z" fill="#183B48"/><path d="M37 26.500C50 22.500 70 22.500 83 26.500" fill="none" stroke="#F4F5F6" stroke-width="2.600" stroke-linecap="round" opacity=".55"/><polyline class="pl-c pl-c1" points="66,34 74.500,42.500 66,51" fill="none" stroke="#2596C0" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/><polyline class="pl-c pl-c2" points="77,34 85.500,42.500 77,51" fill="none" stroke="#31B0D7" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="pl-word">Guide<span>Shift</span></div>
-    <div class="pl-bar"><span></span></div>
-  </div>
-</div>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="GuideShift home"><svg class="brand-mark" viewBox="0 0 120 84" width="46" height="32" aria-hidden="true" focusable="false"><rect class="pad" x="14" y="29" width="10" height="28" rx="4.5" fill="#183B48"/>
-<rect class="pad" x="96" y="29" width="10" height="28" rx="4.5" fill="#183B48"/>
-<path d="M29 31C29 21 37 16.5 47 15.5h26C83 16.5 91 21 91 31v21c0 14-10 19-19 15-6-2.5-8-9.5-12-9.5S54 64.500 48 67c-9 4-19-1-19-15z" fill="#183B48"/>
-<path d="M37 26.500C50 22.500 70 22.500 83 26.500" fill="none" stroke="#F4F5F6" stroke-width="2.600" stroke-linecap="round" opacity=".55"/>
-<polyline class="chev c1" points="66,34 74.500,42.500 66,51" fill="none" stroke="#2596C0" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline class="chev c2" points="77,34 85.500,42.500 77,51" fill="none" stroke="#31B0D7" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><b>Guide<i>Shift</i></b></span></a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#process">How it works</a>
-      <a href="#compare">What carries over</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="partners.html">Partners</a>
-      <a class="btn btn-primary" href="#pricing" data-buy>Buy Now</a>
-    </nav>
-  </div>
-</header>
-
+<div id="preloader" class="preloader" aria-hidden="true"><div class="pl-inner"><img src="assets/images/logo-horizontal.png" alt="" width="960" height="167"><div class="pl-bar"><span></span></div></div></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="notice" id="notice"><span id="ntext">Microsoft ends Dynamics 365 Guides and Remote Assist on 31 December 2026</span><strong id="days"></strong><a href="migration.html">Plan your move</a></div>
+<header class="site"><div class="wrap hd">
+<a class="brand" href="index.html" aria-label="GuideShift home"><img src="assets/images/logo-horizontal.png" alt="" width="960" height="167"></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span></button>
+<nav class="main" id="mainnav" aria-label="Main"><a href="platform.html">Platform</a><details class="nav-dropdown"><summary>Devices</summary><div class="nav-panel"><a href="platform.html#devices">All devices</a><a href="platform.html#quest">Meta Quest 3 / 3S</a><a href="platform.html#hololens">Microsoft HoloLens 2</a><a href="platform.html#pico">PICO 4 series</a><a href="platform.html#magicleap">Magic Leap</a><a href="platform.html#htc-vive">HTC VIVE</a><a href="platform.html#openxr">Other OpenXR headsets</a><a href="platform.html#android">Android phones and tablets</a><a href="platform.html#browser">Web browser</a></div></details><a href="pricing.html">Pricing</a><a href="security.html">Security</a><details class="nav-dropdown"><summary>Company</summary><div class="nav-panel"><a href="about.html">About Us</a><a href="partners.html">Our Partners</a><a href="contact.html">Contact Us</a></div></details><div class="nav-actions"><a href="migration.html">D365 migration</a><a href="contact.html#trial">Start free trial</a></div></nav>
+</div></header>
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="deadline">D365 Guides support ends 31 Dec 2026 <strong id="days-left">Plan your move</strong></p>
-        <h1 id="hero-title">Your Dynamics 365 Guides library, continued and extended</h1>
-        <p class="lead">GuideShift carries your procedures and remote-support workflows to a platform that is maintained, multi-device and backed by a dedicated engineering and 3D team.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#pricing" data-buy>Buy Now</a>
-          <a class="btn btn-ghost" href="#process">How it works</a>
-        </div>
-      </div>
-      <figure class="hero-media">
-        <picture><source type="image/webp" srcset="assets/hero.webp"><img fetchpriority="high" decoding="async" src="assets/hero.jpg" width="1140" height="619" alt="A technician wearing a headset follows a step-by-step instruction shown beside a pump, anchored by a printed QR code"></picture>
-      </figure>
-    </div>
-  </section>
 
-  <section class="pillars" aria-label="Key facts">
-    <div class="wrap quad">
-      <div class="pillar"><h2 class="h3">No-cost import</h2><p>Bring existing guides over at no charge.</p></div>
-      <div class="pillar"><h2 class="h3">Headsets, tablets and phones</h2><p>Quest, HoloLens 2, PICO, Magic Leap and mobile devices.</p></div>
-      <div class="pillar"><h2 class="h3">Fully cloud-hosted</h2><p>Managed and kept up to date for you.</p></div>
-      <div class="pillar"><h2 class="h3">Specialists in-house</h2><p>Engineers, 3D artists and domain experts.</p></div>
-    </div>
-  </section>
+<section class="workforce-hero" aria-labelledby="workforce-title">
+<div class="wrap">
+<h1 id="workforce-title">Make work <span>guided.</span></h1>
+<p class="lead">Give your workforce the next step, right where the work happens. Build visual instructions, run them on headsets or mobile devices, and bring in an expert when they need help.</p>
+<div class="btns"><a class="btn pri" href="contact.html#trial">Start your free trial <span aria-hidden="true">→</span></a><a class="btn sec" href="#workflow">See how it works</a></div>
+<nav class="workforce-gallery" aria-label="Explore GuideShift features"><a class="workforce-panel" href="industry-manufacturing.html"><img src="assets/images/industry-manufacturing.webp" alt="" decoding="async"><span>Inspect</span></a><a class="workforce-panel" href="platform.html#studio"><img src="assets/images/path-author.webp" alt="" decoding="async"><span>Author</span></a><a class="workforce-panel" href="platform.html#player"><img src="assets/images/hero-technician.webp" alt="" decoding="async" fetchpriority="high"><span>Guide the work</span></a><a class="workforce-panel" href="platform.html#assist"><img src="assets/images/remote-assist-call.webp" alt="" decoding="async"><span>Support</span></a><a class="workforce-panel" href="platform.html#analytics"><img src="assets/images/analytics-dashboard.webp" alt="" decoding="async"><span>Improve</span></a></nav>
+</div>
+</section>
 
-  <section id="why" aria-labelledby="why-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">The situation</p>
-        <h2 id="why-title">Mixed reality procedures should outlast the hardware they started on</h2>
-        <p class="lead">Dynamics 365 Guides is reaching end of support while HoloLens 2 is no longer being sold. Operations that depend on guided work need a platform that keeps moving.</p>
-      </div>
-      <div class="features four">
-        <div class="feature"><span class="num">A</span><h3>Protect the work already done</h3><p>Years of authored procedures are an asset. Migration keeps them.</p></div>
-        <div class="feature"><span class="num">B</span><h3>Reduce device lock-in</h3><p>Run the same guide on the headset that suits each site.</p></div>
-        <div class="feature"><span class="num">C</span><h3>Stay in control of data</h3><p>Choose hosting that matches your security policy.</p></div>
-        <div class="feature"><span class="num">D</span><h3>Keep improving</h3><p>Add 3D content, VR training and analytics over time.</p></div>
-      </div>
-    </div>
-  </section>
+<section class="pillars" aria-label="Key facts"><div class="wrap">
+<div class="pillar"><h3>Browser-based authoring</h3><p>Build and publish guided procedures in Guide Studio.</p></div>
+<div class="pillar"><h3>Headsets, tablets and phones</h3><p>Quest, HoloLens 2, Pico, Magic Leap and Android.</p></div>
+<div class="pillar"><h3>Cloud or on-premises</h3><p>Hosted by us or on your own servers.</p></div>
+<div class="pillar"><h3>Specialists in-house</h3><p>Engineers, 3D artists and domain experts.</p></div>
+</div></section>
 
-  <section id="process" class="band-sand" aria-labelledby="proc-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">How it works</p>
-        <h2 id="proc-title">From export to live guide in three stages</h2>
-      </div>
-      <div class="split">
-        <div class="split-copy">
-          <ol class="steps">
-            <li><div><h3>Assess</h3><p>We review your guide library, devices and hosting needs and agree a plan.</p></div></li>
-            <li><div><h3>Import and refine</h3><p>Upload the .guide files, read the report, and polish content in the studio or have our team do it.</p></div></li>
-            <li><div><h3>Deploy and support</h3><p>Roll out to headsets site by site while current work continues uninterrupted.</p></div></li>
-          </ol>
-          <p class="note">Only the exported files are needed, never your Microsoft login.</p>
-        </div>
-        <figure class="shot">
-        <picture><source type="image/webp" srcset="assets/import-report.webp"><img decoding="async" src="assets/import-report.png" width="1440" height="845" loading="lazy" alt="GuideShift import report listing the items that could not be carried across exactly"></picture>
-        <figcaption>The import report.</figcaption>
-      </figure>
-      </div>
-    </div>
-  </section>
+<section class="band pathways" id="get-started-paths" aria-labelledby="paths-title"><div class="wrap">
+<div class="sechead"><h2 id="paths-title">Two ways to get started</h2><p class="lead">Build a guide from the procedures you use today, or bring your existing Dynamics 365 Guides library into GuideShift.</p></div>
+<div class="path-map">
+<article class="path-card">
+<div class="path-visual"><img src="assets/images/path-author.webp" alt="Engineer turning a paper procedure into a digital guide at a workbench" width="1000" height="562" loading="lazy" decoding="async"></div>
+<div class="path-body"><h3>Build your first guide</h3><p>Start with a walkthrough or inspection template. Add your steps, reference photos and decisions, then publish the guide to your devices.</p>
+<a class="text-action" href="platform.html#studio">Explore Guide Studio <span aria-hidden="true">→</span></a></div>
+</article>
+<article class="path-card">
+<div class="path-visual"><img src="assets/images/path-migrate.webp" alt="Workstation showing a guide import review beside a mixed reality headset" width="1000" height="562" loading="lazy" decoding="async"></div>
+<div class="path-body"><h3>Bring your existing guides</h3><p>Import your Dynamics 365 Guides exports, check the import report and update any media before you publish.</p>
+<a class="text-action" href="migration.html">Plan your migration <span aria-hidden="true">→</span></a></div>
+</article>
+</div>
+<div class="path-tools">
+<h3>What both paths give you</h3>
+<ul><li><a href="platform.html#studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><span><strong>Author</strong>Guide Studio</span></a></li>
+<li><a href="platform.html#player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 18 0v4a3 3 0 0 1-3 3h-2l-2-2h-4l-2 2H6a3 3 0 0 1-3-3z"/></svg><span><strong>Run</strong>Guide Player</span></a></li>
+<li><a href="platform.html#assist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-5a8 8 0 0 1 16 0v5"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg><span><strong>Get help</strong>Remote Assist</span></a></li></ul>
+</div>
+</div></section>
 
-  <section aria-labelledby="studio-title">
-    <div class="wrap">
-      <div class="split reverse">
-        <div class="split-copy">
-          <p class="eyebrow">The platform</p>
-          <h2 id="studio-title">Author in the browser. Perform on the headset.</h2>
-          <ul class="checks">
-            <li><b>Guide Studio.</b> Branching question steps, images, video and 3D, edited without code.</li>
-            <li><b>Guide Player.</b> Hands-free operation with spatial cues, anchored by printed QR codes.</li>
-            <li><b>Remote Assist (add-on).</b> Bring in an expert live from the same sign-in.</li>
-            <li><b>Analytics.</b> Every run recorded, so you can see where steps slow down.</li>
-          </ul>
-        </div>
-        <figure class="shot">
-          <picture><source type="image/webp" srcset="assets/studio-editor.webp"><img decoding="async" src="assets/studio-editor.png" width="1600" height="983" loading="lazy" alt="GuideShift editor showing the step list, the 3D stage and the step details"></picture>
-          <figcaption>The editor.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+<section class="band alt"><div class="wrap split">
+<div><h2>Walk through GuideShift</h2><p class="lead" style="margin-top:14px">An author builds a guide in the browser, an operator runs it on a headset at the machine, and an expert joins a live call when the operator gets stuck.</p></div>
+<div><ul class="ticks"><li>Guide Studio in the browser</li><li>Guide Player on Meta Quest 3</li><li>Remote Assist call with drawing in the operator's space</li></ul></div>
+</div></section>
 
-  <section id="compare" class="band-sand" aria-labelledby="cmp-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">What carries over</p>
-        <h2 id="cmp-title">Every part of your D365 setup has a home in GuideShift</h2>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">In Dynamics 365</th><th scope="col">In GuideShift</th><th scope="col">What changes</th></tr></thead>
-          <tbody>
-            <tr><td>Guides and content</td><td>Imported guides</td><td>Nothing to rebuild</td></tr>
-            <tr><td>PC authoring app</td><td>Browser studio</td><td>No installation</td></tr>
-            <tr><td>HoloLens operator app</td><td>Guide Player</td><td>Also on Quest, PICO, Magic Leap, tablets and phones</td></tr>
-            <tr><td>Spatial anchors</td><td>Printable QR codes</td><td>Cheaper to place and replace</td></tr>
-            <tr><td>Remote Assist</td><td>Remote Assist on Quest 3 (add-on)</td><td>Same idea, newer hardware</td></tr>
-            <tr><td>Dataverse environment</td><td>Your own cloud workspace</td><td>Nothing to install or maintain</td></tr>
-            <tr><td>Product roadmap</td><td>Active development</td><td>Support ends 31 Dec 2026 for D365 Guides</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+<section class="band workflow-band" id="workflow" aria-labelledby="workflow-title"><div class="wrap">
+<div class="sechead"><h2 id="workflow-title">From procedure to headset</h2><p class="lead">Take one procedure from a written guide to the point of work, then improve it using feedback from the floor.</p></div>
+<ol class="workflow-steps"><li class="workflow-step"><img src="assets/images/workflow-start.webp" alt="Printed maintenance procedure beside a laptop with saved guides" width="600" height="480" loading="lazy" decoding="async"><div><span class="workflow-number" aria-hidden="true">01</span><h3>Start with what you have</h3><p>Import an existing guide or choose a template for a new procedure.</p></div></li><li class="workflow-step"><img src="assets/images/workflow-author.webp" alt="An engineer authors work instructions on a laptop" width="600" height="480" loading="lazy" decoding="async"><div><span class="workflow-number" aria-hidden="true">02</span><h3>Build the guide</h3><p>Add instructions, reference photos, branching questions and 3D parts in Guide Studio.</p></div></li><li class="workflow-step"><img src="assets/images/workflow-publish.webp" alt="Technician attaching a printed QR marker to equipment" width="600" height="480" loading="lazy" decoding="async"><div><span class="workflow-number" aria-hidden="true">03</span><h3>Publish at the station</h3><p>Publish the guide and place its printed QR card at the equipment.</p></div></li><li class="workflow-step"><img src="assets/images/workflow-run.webp" alt="Technician following a guide in a mixed reality headset" width="600" height="480" loading="lazy" decoding="async"><div><span class="workflow-number" aria-hidden="true">04</span><h3>Follow each step</h3><p>Scan the QR card and run the guide on a supported headset or mobile device.</p></div></li><li class="workflow-step"><img src="assets/images/workflow-improve.webp" alt="Remote expert annotating a live equipment view" width="600" height="480" loading="lazy" decoding="async"><div><span class="workflow-number" aria-hidden="true">05</span><h3>Support and improve</h3><p>Connect workers with an expert and use run records to refine difficult steps.</p></div></li></ol>
+</div></section>
 
-  <section id="pricing" aria-labelledby="price-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Pricing</p>
-        <h2 id="price-title">Simple, transparent pricing</h2>
-        <p class="lead">Start with the platform and add Remote Assist or Guide Backup when you need them. Everything is cloud-hosted.</p>
-      </div>
-      <div class="pricing-grid">
-        <div class="price-card">
-          <span class="price-tag">Platform</span>
-          <h3 class="price-label">GuideShift</h3>
-          <p class="price-desc">Author guides in the browser and run them on every device.</p>
-          <p class="price"><span class="cur">$</span>75<span class="per">/ user / month</span></p>
-          <ul class="checks">
-            <li>Guide Studio: browser-based authoring</li>
-            <li>Guide Player on headsets, tablets and phones</li>
-            <li>Run history and analytics</li>
-            <li>Printable QR anchors</li>
-            <li>No-cost import of your existing Dynamics 365 Guides</li>
-          </ul>
-          <a class="btn btn-primary" href="#contact" data-buy>Buy Now</a>
-        </div>
-        <div class="price-card alt">
-          <span class="price-tag">Add-on</span>
-          <h3 class="price-label">Remote Assist</h3>
-          <p class="price-desc">Live expert help for the person on the floor.</p>
-          <p class="price"><span class="cur">$</span>65<span class="per">/ user / month</span></p>
-          <ul class="checks">
-            <li>Live video calls with a remote expert</li>
-            <li>Annotations and file sharing</li>
-            <li>Sold separately from GuideShift</li>
-          </ul>
-          <a class="btn btn-primary" href="#contact" data-buy>Buy Now</a>
-        </div>
-        <div class="price-card alt">
-          <span class="price-tag">Service</span>
-          <h3 class="price-label">Guide Backup</h3>
-          <p class="price-desc">A safe copy of the guides you have today.</p>
-          <p class="price"><span class="cur">$</span>25<span class="per">/ month</span></p>
-          <ul class="checks">
-            <li>Backup of your current Dynamics 365 Guides content</li>
-            <li>Keeps your guides, steps and media safe after end of support</li>
-          </ul>
-          <a class="btn btn-primary" href="#contact" data-buy>Buy Now</a>
-        </div>
-      </div>
-      <p class="pricing-note">Prices in US dollars. Need a quote for a large team or custom XR work? <a href="#contact">Contact us</a>.</p>
-    </div>
-  </section>
+<section class="band alt"><div class="wrap">
+<div class="split">
+<div><h2>The all in one platform built for your workforce</h2>
+<p class="lead" style="margin-top:14px">Five modules that work together, with nothing to install for authors.</p>
+<div class="g2" style="margin-top:24px">
+<div><h3>Guide Studio</h3><p>Browser authoring with rich text, branching questions, a 3D toolkit and your own glTF models.</p></div>
+<div><h3>Guide Player</h3><p>Steps and 3D parts anchored to a printed QR card. Works offline. Sign in by badge or code, never a password.</p></div>
+<div><h3>Remote Assist</h3><p>The expert sees the technician's view, draws in their space, freezes, sends a photo and records the call.</p></div>
+<div><h3>Training and analytics</h3><p>Trainees without accounts, step-by-step run records, sign-off, CSV export, and the steps where people struggle.</p></div>
+<div><h3>Fleet</h3><p>Add headsets with a code, start a guide remotely and watch it live.</p></div>
+</div>
+<div class="btns"><a class="btn sec" href="platform.html">See every module</a></div></div>
+<div><figure class="shot"><div class="slot" style="--ar:1600/935"><img src="assets/images/guide-studio.webp" alt="Laptop displaying an illustrated guide editor with a 3D pump and a step list" width="1600" height="935" loading="lazy" decoding="async"><div class="slot-ph" aria-hidden="true"><span>Image coming soon</span></div></div><figcaption>Guide Studio concept showing steps, a 3D stage and the inspector.</figcaption></figure>
+<div style="margin-top:20px"><figure class="shot"><div class="slot" style="--ar:1088/608"><img src="assets/images/guide-player-quest.webp" alt="Illustrated headset view of a pump with a spatial step card" width="1088" height="608" loading="lazy" decoding="async"><div class="slot-ph" aria-hidden="true"><span>Image coming soon</span></div></div><figcaption>Guide Player concept showing a spatial step card.</figcaption></figure></div></div>
+</div>
+</div></section>
 
-  <section aria-labelledby="sect-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Where it is used</p>
-        <h2 id="sect-title">Procedures where accuracy matters most</h2>
-      </div>
-      <div class="industries">
-        <div class="industry"><h3>Manufacturing</h3><p>Assembly and quality checks</p></div>
-        <div class="industry"><h3>Maintenance</h3><p>Inspection and repair</p></div>
-        <div class="industry"><h3>Energy</h3><p>Safety-critical routines</p></div>
-        <div class="industry"><h3>Training</h3><p>Technical courses</p></div>
-        <div class="industry"><h3>Healthcare</h3><p>Emergency procedures</p></div>
-      </div>
-    </div>
-  </section>
 
-  <section id="faq" class="band-sand" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">FAQ</p>
-        <h2 id="faq-title">Frequently asked questions</h2>
-      </div>
-      <div class="faq">
-        <details><summary>How do our existing guides get into GuideShift?</summary><p>Export them from Dynamics 365 as .guide files and upload them to the studio. You receive an import report that lists anything needing review. We never ask for your Microsoft credentials.</p></details>
-        <details><summary>How long does a migration take?</summary><p>The import itself is quick. The overall timeline depends on how many guides you have and how much you want refined. We scope it in a short assessment and give you a written plan.</p></details>
-        <details><summary>Will anything be lost or changed?</summary><p>Nothing is deleted. Items that cannot be reproduced exactly are flagged in the report, and our team resolves them with you.</p></details>
-        <details><summary>Which devices can we use?</summary><p>Meta Quest 3, HoloLens 2, PICO 4 Enterprise and Magic Leap headsets, as well as tablets and mobile phones. Existing HoloLens 2 devices stay in service.</p></details>
-        <details><summary>What about our 3D models and media?</summary><p>They travel with the guide. Where a model needs optimising for another headset, our 3D artists handle it.</p></details>
-        <details><summary>Can you create XR training or new content for us?</summary><p>Yes. We design and build XR training, 3D assets and complete guide libraries as a service, alongside the platform.</p></details>
-        <details><summary>How is GuideShift priced?</summary><p>GuideShift is $75 per user per month. Remote Assist is sold separately at $65 per user per month, and Guide Backup for your current guides is $25 per month. For large teams or custom XR work, contact us for a quote.</p></details>
-      </div>
-    </div>
-  </section>
+<section class="band industry-band" id="industries" aria-labelledby="industries-title"><div class="wrap">
+<div class="sechead"><h2 id="industries-title">Industries we serve</h2><p class="lead">Explore how teams use GuideShift to tackle common challenges, from line changeovers to field service.</p></div>
+<div class="industry-selector" data-tablist aria-label="Choose an industry"><a class="industry-choice" id="industry-tab-automotive" href="industry-automotive.html" data-tab-target="industry-overview-automotive"><img src="assets/images/industry-automotive.webp" alt="" width="436" height="436" loading="lazy" decoding="async"><span>Automotive</span></a><a class="industry-choice" id="industry-tab-manufacturing" href="industry-manufacturing.html" data-tab-target="industry-overview-manufacturing"><img src="assets/images/industry-manufacturing.webp" alt="" width="436" height="436" loading="lazy" decoding="async"><span>Industrial manufacturing</span></a><a class="industry-choice" id="industry-tab-aerospace" href="industry-aerospace.html" data-tab-target="industry-overview-aerospace"><img src="assets/images/industry-aerospace.webp" alt="" width="436" height="436" loading="lazy" decoding="async"><span>Aerospace</span></a><a class="industry-choice" id="industry-tab-medical" href="industry-medical.html" data-tab-target="industry-overview-medical"><img src="assets/images/industry-medical.webp" alt="" width="436" height="436" loading="lazy" decoding="async"><span>Medical devices</span></a><a class="industry-choice" id="industry-tab-agriculture" href="industry-agriculture.html" data-tab-target="industry-overview-agriculture"><img src="assets/images/industry-agriculture.webp" alt="" width="436" height="436" loading="lazy" decoding="async"><span>Agricultural machinery</span></a><a class="industry-choice" id="industry-tab-semiconductor" href="industry-semiconductor.html" data-tab-target="industry-overview-semiconductor"><img src="assets/images/industry-semiconductor.webp" alt="" width="436" height="436" loading="lazy" decoding="async"><span>Semiconductor equipment</span></a><a class="industry-choice" id="industry-tab-printing" href="industry-printing.html" data-tab-target="industry-overview-printing"><img src="assets/images/industry-printing.webp" alt="" width="436" height="436" loading="lazy" decoding="async"><span>Printing machinery</span></a><a class="industry-choice" id="industry-tab-data-centers" href="industry-data-centers.html" data-tab-target="industry-overview-data-centers"><img src="assets/images/industry-data-centers.webp" alt="" width="436" height="436" loading="lazy" decoding="async"><span>Data centres</span></a></div><div class="industry-stage">
+<article class="industry-panel" id="industry-overview-automotive">
+<div class="industry-media"><img src="assets/images/industry-automotive.webp" alt="Technician checking a vehicle body beside industrial assembly robots" width="436" height="436" loading="lazy" decoding="async"></div>
+<div class="industry-copy">
+<h3>Keep changeovers consistent across shifts</h3>
+<dl class="industry-details">
+<div><dt>The challenge</dt><dd>Model changes can send operators looking for the right setup sheet while the line is waiting to restart.</dd></div>
+<div><dt>How GuideShift helps</dt><dd>Publish a guide for each variant with reference photos, setup checks and a place for the operator to confirm each step.</dd></div>
+</dl>
+<a class="text-action" href="industry-automotive.html">Explore automotive <span aria-hidden="true">→</span></a>
+</div>
+</article>
+<article class="industry-panel" id="industry-overview-manufacturing" hidden>
+<div class="industry-media"><img src="assets/images/industry-manufacturing.webp" alt="Technician inspecting a machined metal part under a task light" width="436" height="436" loading="lazy" decoding="async"></div>
+<div class="industry-copy">
+<h3>Make machine setup repeatable</h3>
+<dl class="industry-details">
+<div><dt>The challenge</dt><dd>The order of checks and the exact setup can vary between lines, even when teams share one written procedure.</dd></div>
+<div><dt>How GuideShift helps</dt><dd>Build a station-specific setup guide with branching questions, photos of each check and a run record supervisors can review.</dd></div>
+</dl>
+<a class="text-action" href="industry-manufacturing.html">Explore industrial manufacturing <span aria-hidden="true">→</span></a>
+</div>
+</article>
+<article class="industry-panel" id="industry-overview-aerospace" hidden>
+<div class="industry-media"><img src="assets/images/industry-aerospace.webp" alt="Aerospace technician inspecting an exposed jet engine" width="436" height="436" loading="lazy" decoding="async"></div>
+<div class="industry-copy">
+<h3>Put inspection references at the equipment</h3>
+<dl class="industry-details">
+<div><dt>The challenge</dt><dd>Technicians working around complex assemblies can lose time moving between the equipment, diagrams and requests for a second opinion.</dd></div>
+<div><dt>How GuideShift helps</dt><dd>Show the approved reference image for each inspection point. If a finding is unclear, use Remote Assist to give an expert a live view.</dd></div>
+</dl>
+<a class="text-action" href="industry-aerospace.html">Explore aerospace <span aria-hidden="true">→</span></a>
+</div>
+</article>
+<article class="industry-panel" id="industry-overview-medical" hidden>
+<div class="industry-media"><img src="assets/images/industry-medical.webp" alt="Laboratory technician working with a bench-top medical device" width="436" height="436" loading="lazy" decoding="async"></div>
+<div class="industry-copy">
+<h3>Teach one service sequence across sites</h3>
+<dl class="industry-details">
+<div><dt>The challenge</dt><dd>Field engineers need the right calibration sequence for each device model, especially after a procedure changes.</dd></div>
+<div><dt>How GuideShift helps</dt><dd>Build versioned training and service guides with reference photos, model-specific branches and a record of checks for review.</dd></div>
+</dl>
+<a class="text-action" href="industry-medical.html">Explore medical devices <span aria-hidden="true">→</span></a>
+</div>
+</article>
+<article class="industry-panel" id="industry-overview-agriculture" hidden>
+<div class="industry-media"><img src="assets/images/industry-agriculture.webp" alt="Field technician servicing a green tractor" width="436" height="436" loading="lazy" decoding="async"></div>
+<div class="industry-copy">
+<h3>Put service guides within reach in the field</h3>
+<dl class="industry-details">
+<div><dt>The challenge</dt><dd>Field teams often work far from a workshop, with limited connectivity and several equipment variants to support.</dd></div>
+<div><dt>How GuideShift helps</dt><dd>Download the relevant service guide before heading out. The technician can follow the checks offline and sync the run when reconnected.</dd></div>
+</dl>
+<a class="text-action" href="industry-agriculture.html">Explore agricultural machinery <span aria-hidden="true">→</span></a>
+</div>
+</article>
+<article class="industry-panel" id="industry-overview-semiconductor" hidden>
+<div class="industry-media"><img src="assets/images/industry-semiconductor.webp" alt="Technician in cleanroom equipment inspecting a multicolour semiconductor wafer" width="436" height="436" loading="lazy" decoding="async"></div>
+<div class="industry-copy">
+<h3>Prepare technicians for the cleanroom</h3>
+<dl class="industry-details">
+<div><dt>The challenge</dt><dd>Access to production tools is limited, so new technicians may have few chances to learn a maintenance sequence before a service window.</dd></div>
+<div><dt>How GuideShift helps</dt><dd>Use visual guides for rehearsal, then give technicians a sequenced reference at the tool and let supervisors review completed runs.</dd></div>
+</dl>
+<a class="text-action" href="industry-semiconductor.html">Explore semiconductor equipment <span aria-hidden="true">→</span></a>
+</div>
+</article>
+<article class="industry-panel" id="industry-overview-printing" hidden>
+<div class="industry-media"><img src="assets/images/industry-printing.webp" alt="Print technician inspecting a colour proof beside ink rollers" width="436" height="436" loading="lazy" decoding="async"></div>
+<div class="industry-copy">
+<h3>Repeat the right press setup for each job</h3>
+<dl class="industry-details">
+<div><dt>The challenge</dt><dd>Substrate and colour changes introduce new settings, and a shift handover can leave out a check that matters for the next run.</dd></div>
+<div><dt>How GuideShift helps</dt><dd>Publish setup guides by job type with reference images, branching by substrate, and a place to record the test print check.</dd></div>
+</dl>
+<a class="text-action" href="industry-printing.html">Explore printing machinery <span aria-hidden="true">→</span></a>
+</div>
+</article>
+<article class="industry-panel" id="industry-overview-data-centers" hidden>
+<div class="industry-media"><img src="assets/images/industry-data-centers.webp" alt="Engineer inspecting blue and amber network cabling in a server rack" width="436" height="436" loading="lazy" decoding="async"></div>
+<div class="industry-copy">
+<h3>Make rack work easier to hand over</h3>
+<dl class="industry-details">
+<div><dt>The challenge</dt><dd>Similar-looking racks and components can slow down a replacement when the technician has to cross-check several references.</dd></div>
+<div><dt>How GuideShift helps</dt><dd>Link rack-specific guides to QR markers and include component reference photos, verification steps and a run record for handover.</dd></div>
+</dl>
+<a class="text-action" href="industry-data-centers.html">Explore data centres <span aria-hidden="true">→</span></a>
+</div>
+</article></div>
+</div></section>
 
-  <section id="contact" aria-labelledby="contact-title" class="cta">
-    <div class="wrap">
-      <div class="stack">
-        <p class="eyebrow">Contact</p>
-        <h2 id="contact-title">Start your Dynamics 365 Guides migration</h2>
-        <ul class="checks">
-          <li>No-cost import of your existing guides</li>
-          <li>Fully cloud-hosted, nothing to install</li>
-          <li>Competitive pricing from an in-house team</li>
-        </ul>
-      </div>
-      <form id="demo-form" novalidate autocomplete="on" data-endpoint="https://api.web3forms.com/submit" data-access-keys="0628717b-1a82-4a10-a4f8-7396e53215af">
-        <h3>Contact us</h3>
-        <p class="form-intro">Tell us about your environment and we will prepare a tailored migration plan and quote.</p>
-        <div class="form-row">
-          <label for="f-name">Full name *<input id="f-name" name="name" autocomplete="name" maxlength="100" required></label>
-          <label for="f-company">Company name *<input id="f-company" name="company" autocomplete="organization" maxlength="120" required></label>
-        </div>
-        <div class="form-row">
-          <label for="f-email">Work email *<input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
-          <label for="f-phone">Phone (optional)<input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
-        </div>
-        <div class="form-row">
-          <label for="f-role">Role in company *<input id="f-role" name="role" autocomplete="organization-title" maxlength="100" required></label>
-        </div>
-        <label for="f-d365">Do you use Dynamics 365 Guides today? *
-          <select id="f-d365" name="d365" required>
-            <option value="">Select an option</option>
-            <option>Yes</option>
-            <option>No</option>
-          </select>
-        </label>
-        <div class="form-row">
-          <label for="f-guides">Approx. number of guides<input id="f-guides" name="guides" inputmode="numeric" maxlength="10"></label>
-          <label for="f-devices">Devices in use<input id="f-devices" name="devices" placeholder="e.g. HoloLens 2, tablets" maxlength="100"></label>
-        </div>
-        <label for="f-msg">Additional details<textarea id="f-msg" name="message" maxlength="2000"></textarea></label>
-        <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn btn-primary" type="submit">Submit inquiry</button>
-        <p class="form-msg" id="form-msg" role="status" hidden></p>
-      </form>
-    </div>
-  </section>
+
+<section class="band alt"><div class="wrap">
+<div class="sechead"><h2>Simple plans, per seat</h2><p class="lead">A seat is one named person with a login. Trainees sign in with a QR badge and are free. 14-day free trial, no credit card.</p></div>
+<p class="pricing-offer"><strong>Limited offer</strong> on Essential and Professional</p>
+<fieldset class="billing-switch"><legend>Billing period</legend>
+<label><input type="radio" name="billing" value="yearly" checked><span>Yearly</span></label>
+<label><input type="radio" name="billing" value="monthly"><span>Monthly</span></label>
+</fieldset><div class="plans">
+<div class="plan"><h3>Essential</h3><div class="plan-rate" data-yearly="75" data-monthly="85" data-yearly-reference="105" data-monthly-reference="110"><span class="reference-label">Was <s class="reference-price" aria-label="Previous price $105">$105</s></span><span class="price">$75</span></div><div class="unit billing-unit">per seat per month, billed yearly</div>
+<ul class="ticks"><li>Guide Studio browser authoring</li><li>Guide Player on headsets, phones and tablets</li><li>Run history and analytics</li><li>Printable QR anchors</li><li>Free import of Dynamics 365 Guides</li><li>Email support</li></ul>
+<a class="btn sec" href="contact.html#trial">Start free trial</a></div>
+<div class="plan pop"><span class="tag">Most popular</span><h3>Professional</h3><div class="plan-rate" data-yearly="99" data-monthly="110" data-yearly-reference="130" data-monthly-reference="140"><span class="reference-label">Was <s class="reference-price" aria-label="Previous price $130">$130</s></span><span class="price">$99</span></div><div class="unit billing-unit">per seat per month, billed yearly</div>
+<ul class="ticks"><li><b>Everything in Essential</b></li><li>Remote Assist: live video with an expert</li><li>Drawing and file sharing during calls</li><li>Guided migration assessment and written plan</li><li>Priority help during rollout</li></ul>
+<a class="btn pri" href="contact.html#trial">Start free trial</a></div>
+<div class="plan"><h3>Enterprise</h3><div class="price">Custom</div><div class="unit">quoted per contract, site licence available</div>
+<ul class="ticks"><li><b>Everything in Professional</b></li><li>Hosting to your security policy</li><li>Custom XR training and 3D production</li><li>Volume pricing for large teams</li><li>A named contact</li></ul>
+<a class="btn sec" href="contact.html">Ask for a quote</a></div>
+</div>
+<p class="cap" style="margin-top:18px">Prices in US dollars. <a href="pricing.html#compare">Compare monthly costs</a></p>
+</div></section>
+<section class="cta band"><div class="wrap">
+<div><h2>Get started with GuideShift today</h2><p>Try GuideShift free for 14 days on your own content. No credit card. Bring a real procedure and see it running on a headset.</p></div>
+<div class="btns" style="margin:0"><a class="btn pri" href="contact.html#trial">Start free trial</a><a class="btn sec" href="contact.html">Talk to our team</a></div>
+</div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>&copy; 2026 GuideShift. All rights reserved. &middot; <a href="partners.html">Become a partner</a></span>
-    <span>Dynamics 365, HoloLens and Azure are trademarks of Microsoft. GuideShift is not affiliated with Microsoft.</span>
-  </div>
-</footer>
-
-<script src="assets/js/main.js?v=19" defer></script>
-<script src="assets/js/linkedin.js?v=19" defer></script>
-<noscript><img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10244730&fmt=gif" /></noscript>
+<footer class="site"><div class="wrap">
+<div class="fcols">
+<div><a class="brand" href="index.html" aria-label="GuideShift home"><img src="assets/images/logo-horizontal-light.png" alt="" width="960" height="167"></a>
+<p style="margin-top:16px;max-width:36ch">Step-by-step work instructions on headsets, phones and tablets, with a live expert one call away.</p>
+<p>Email: <a href="mailto:Cs@guideshift.ltd">Cs@guideshift.ltd</a><br>International Media Production Zone<br><a href="https://www.linkedin.com/company/guideshift">LinkedIn</a></p>
+</div>
+<div><h4>Product</h4><ul><li><a href="platform.html">Platform</a></li><li><a href="platform.html#devices">Devices</a></li><li><a href="index.html#industries">Industries</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="security.html">Security and compliance</a></li><li><a href="platform.html#specs">Technical specifications</a></li><li><a href="pricing.html#downloads">Downloads</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="partners.html">Our partners</a></li><li><a href="contact.html">Contact us</a></li></ul><h4 style="margin-top:18px">Moving from D365</h4><ul><li><a href="migration.html">D365 Guides migration</a></li><li><a href="migration.html#faq">FAQ</a></li></ul></div>
+<div><h4>Get started</h4><ul><li><a href="contact.html#trial">14-day free trial</a></li><li><a href="contact.html#book">Book a demo</a></li><li><a href="contact.html">Ask for a quote</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of service</a></li><li><a href="cookies.html">Cookies</a></li></ul></div>
+</div>
+<div class="legal">© 2026 GuideShift. All rights reserved. Microsoft, Dynamics 365 and HoloLens are trademarks of Microsoft Corporation. Meta Quest, Pico, Magic Leap and HTC VIVE are trademarks of their owners. GuideShift is independent and is not affiliated with or endorsed by Microsoft.</div>
+</div></footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
