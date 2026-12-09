@@ -28,6 +28,10 @@ The Contact and Our Partners pages share the enquiry handler. It uses the two su
 
 To replace the configured public form keys, set `GUIDESHIFT_WEB3FORMS_KEY` and `UCG_WEB3FORMS_KEY` to the public form keys for the corresponding mailboxes before running `python3 _build/build.py .`. If the GuideShift form already forwards to UCG, set `GUIDESHIFT_WEB3FORMS_KEY` and `GUIDESHIFT_WEB3FORMS_FORWARDS_TO_UCG=1` and leave `UCG_WEB3FORMS_KEY` empty. Web3Forms public form keys are embedded in the generated Contact and Our Partners pages. Verify notification delivery to both inboxes using the deployed domain.
 
+## LinkedIn Insight Tag
+
+The site loads partner ID `11471225` through `assets/site.js` after visitors accept marketing cookies. Visitors can change their choice in Cookie settings, linked from every page footer. After deployment, check the tag status in LinkedIn Campaign Manager after a visit that accepts marketing cookies.
+
 ## Content that would help buyers decide (send what you have)
 - ASL story: problem, what they did, result with a number, a named quote, logo
 - Rollout timeline: trial, pilot, go-live in weeks, who does what

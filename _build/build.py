@@ -104,7 +104,7 @@ PAGE_TMPL = r"""<!DOCTYPE html>
 <link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{if(sessionStorage.getItem('gs-pl')){document.documentElement.className+=' pl-skip';}else{sessionStorage.setItem('gs-pl','1');}}catch(e){}window.__plStart=Date.now();})();</script>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261209">
 </head>
 <body>
 <div id="preloader" class="preloader" aria-hidden="true"><div class="pl-inner">%%BRAND_LOGO%%<div class="pl-bar"><span></span></div></div></div>
@@ -126,11 +126,16 @@ PAGE_TMPL = r"""<!DOCTYPE html>
 </div>
 <div><h4>Product</h4><ul><li><a href="platform.html">Platform</a></li><li><a href="platform.html#devices">Devices</a></li><li><a href="./#industries">Industries</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="security.html">Security and compliance</a></li><li><a href="platform.html#specs">Technical specifications</a></li><li><a href="pricing.html#downloads">Downloads</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="partners.html">Our partners</a></li><li><a href="contact.html">Contact us</a></li></ul><h4 style="margin-top:18px">Moving from D365</h4><ul><li><a href="migration.html">D365 Guides migration</a></li><li><a href="migration.html#faq">FAQ</a></li></ul></div>
-<div><h4>Get started</h4><ul><li><a href="contact.html#trial">14-day free trial</a></li><li><a href="contact.html#book">Book a demo</a></li><li><a href="contact.html">Ask for a quote</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of service</a></li><li><a href="cookies.html">Cookies</a></li></ul></div>
+<div><h4>Get started</h4><ul><li><a href="contact.html#trial">14-day free trial</a></li><li><a href="contact.html#book">Book a demo</a></li><li><a href="contact.html">Ask for a quote</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of service</a></li><li><a href="cookies.html">Cookies</a></li><li><button class="cookie-settings" type="button" data-cookie-settings aria-controls="cookie-preferences" hidden>Cookie settings</button></li></ul></div>
 </div>
 <div class="legal">© 2026 GuideShift. All rights reserved. Microsoft, Dynamics 365 and HoloLens are trademarks of Microsoft Corporation. Meta Quest, Pico, Magic Leap and HTC VIVE are trademarks of their owners. GuideShift is independent and is not affiliated with or endorsed by Microsoft.</div>
 </div></footer>
-<script src="assets/site.js" defer></script>
+<section class="cookie-banner" id="cookie-preferences" aria-labelledby="cookie-title" hidden>
+<div><h2 id="cookie-title" tabindex="-1">Marketing cookies</h2>
+<p>With your permission, we use the LinkedIn Insight Tag to measure our ads and reach relevant audiences. <a href="cookies.html">Cookie notice</a></p></div>
+<div class="cookie-actions"><button class="btn sec" type="button" data-marketing-choice="declined">Decline</button><button class="btn sec" type="button" data-marketing-choice="accepted">Accept marketing</button></div>
+</section>
+<script src="assets/site.js?v=20261209" defer></script>
 </body>
 </html>
 """
@@ -849,7 +854,7 @@ privacy = f'''
 <section class="hero pagehero"><div class="wrap">
 <h1>Privacy policy</h1>
 <p class="lead">How GuideShift handles personal information when you visit our website, contact us, or use GuideShift through your organisation.</p>
-<p class="privacy-date">Last updated <time datetime="2026-12-07">7 December 2026</time></p>
+<p class="privacy-date">Last updated <time datetime="2026-12-09">9 December 2026</time></p>
 </div></section>
 <div class="band"><div class="wrap privacy-layout">
 <nav class="privacy-contents" aria-label="Privacy policy contents">
@@ -894,6 +899,7 @@ privacy = f'''
 <ul>
 <li><strong>Your organisation.</strong> Authorised admins and colleagues can see workspace information according to their roles. Remote Assist participants receive the live audio, video and materials shared during the session.</li>
 <li><strong>Service providers.</strong> Providers that help deliver hosting, business email or customer support may handle the information needed for their work. Customers can ask about subprocessors and the data processing agreement for their deployment.</li>
+<li><strong>LinkedIn.</strong> If you accept marketing cookies, the LinkedIn Insight Tag sends information about your visit to LinkedIn for advertising and campaign measurement. See the <a href="#website">cookies section</a> for what LinkedIn may receive.</li>
 <li><strong>Authorities or advisers.</strong> Information may be disclosed where required by law, to respond to a valid legal request, or where necessary to establish, exercise or defend legal claims.</li>
 </ul>
 </section>
@@ -909,7 +915,8 @@ privacy = f'''
 </section>
 <section id="website">
 <h2>Cookies and website storage</h2>
-<p>Our public website does not use advertising or analytics cookies. It uses browser session storage to remember whether the opening animation has already played during your visit. That setting stays in your browser. See our <a href="cookies.html">cookie notice</a> for more information.</p>
+<p>Our website stores your cookie preference in your browser and remembers whether the opening animation has played in the current session. We load the LinkedIn Insight Tag only if you accept marketing cookies. LinkedIn may receive the page URL, referrer, IP address, browser and device details, timestamp and cookie identifiers. We use the tag to measure our LinkedIn campaigns and build advertising audiences. See the <a href="https://www.linkedin.com/legal/privacy-policy">LinkedIn Privacy Policy</a> for how LinkedIn handles information.</p>
+<p>You can withdraw your permission at any time under <strong>Cookie settings</strong> in the website footer. For details, see our <a href="cookies.html">cookie notice</a>.</p>
 <p>The site links to other services, such as LinkedIn. If you follow an external link or send a form through your email app, the operator of that service handles information under its own policy.</p>
 </section>
 <section id="rights">
@@ -1034,15 +1041,22 @@ page("terms.html", "GuideShift Terms of Service", "Terms for organisations and a
 
 # ---------- cookies ----------
 cookies = f'''
-<section class="hero pagehero"><div class="wrap"><h1>Cookies</h1><p class="lead">Last updated: December 2026</p></div></section>
-<section class="band"><div class="wrap" style="max-width:820px">
-<h2>This website does not use tracking cookies</h2>
-<p>We do not use advertising or analytics cookies on guideshift.ltd, so we do not ask for cookie consent. Fonts are hosted on our own server, so your visit is not shared with a font provider.</p>
+<section class="hero pagehero"><div class="wrap"><h1>Cookies</h1><p class="lead">Last updated <time datetime="2026-12-09">9 December 2026</time></p></div></section>
+<section class="band"><div class="wrap privacy-body" style="max-width:820px">
+<section><h2>Essential browser storage</h2>
+<p>GuideShift saves your marketing cookie choice in your browser so the site can respect it on later visits. It also uses session storage to remember whether the opening animation has played. Fonts are hosted on our own website.</p>
 <p>The contact and partnership forms do not save your answers to browser storage. They submit them through the form service when configured, or open an email draft for you to send.</p>
-<h2 style="margin-top:28px">If this changes</h2><p>If we add analytics or other cookies, we will update this page and ask for your consent first.</p>
-<p>Questions: {EMAIL}</p>
+</section>
+<section><h2>Optional LinkedIn marketing cookies</h2>
+<p>If you accept marketing cookies, we load the LinkedIn Insight Tag to measure our campaigns and build advertising audiences. LinkedIn can receive details of your visit, such as the page URL, referrer, IP address and browser information. It may use cookies or other identifiers to recognise your browser. See the <a href="https://www.linkedin.com/legal/cookie-policy">LinkedIn Cookie Policy</a> for details.</p>
+</section>
+<section><h2>Manage your choice</h2>
+<p>You can decline marketing cookies and continue using the site. To change your choice, open <strong>Cookie settings</strong> on this page or in the footer. Declining stops future tag activity on this site. You can remove any existing cookies through your browser settings.</p>
+<p><button class="btn sec" type="button" data-cookie-settings aria-controls="cookie-preferences" hidden>Cookie settings</button></p>
+<p>For questions about cookies, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+</section>
 </div></section>'''
-page("cookies.html", "GuideShift Cookies", "GuideShift's website does not use tracking cookies.", cookies, None)
+page("cookies.html", "GuideShift Cookies", "How GuideShift stores your cookie choice and uses the LinkedIn Insight Tag with your permission.", cookies, None)
 
 # 404
 page("404.html", "Page not found | GuideShift", "Page not found.", '''<section class="hero pagehero"><div class="wrap"><h1>Page not found</h1><p class="lead">That page has moved or does not exist.</p><div class="btns"><a class="btn pri" href="./">Go to the home page</a></div><img src="assets/images/logo-full.png" alt="GuideShift" width="1305" height="1295" style="width:180px;height:auto;margin-top:36px"></div></section>''')

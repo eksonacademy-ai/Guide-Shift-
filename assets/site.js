@@ -1,6 +1,78 @@
 (function () {
   'use strict';
 
+  /* Optional LinkedIn advertising measurement. */
+  var cookieBanner = document.getElementById('cookie-preferences');
+  if (cookieBanner) {
+    var preferenceKey = 'gs-marketing-consent';
+    var insightStarted = false;
+    var settingsTrigger = null;
+
+    function loadLinkedInInsight() {
+      if (insightStarted) return;
+      insightStarted = true;
+      var partnerId = '11471225';
+      window._linkedin_partner_id = partnerId;
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(partnerId);
+      if (!window.lintrk) {
+        window.lintrk = function (action, detail) { window.lintrk.q.push([action, detail]); };
+        window.lintrk.q = [];
+      }
+      var insight = document.createElement('script');
+      insight.async = true;
+      insight.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      document.head.appendChild(insight);
+    }
+
+    function savedMarketingChoice() {
+      try { return localStorage.getItem(preferenceKey); } catch (error) { return null; }
+    }
+
+    function applyMarketingChoice(choice) {
+      var accepted = choice === 'accepted';
+      // A fresh document stops the loaded third-party script after withdrawal.
+      if (!accepted && insightStarted) {
+        window.location.reload();
+        return;
+      }
+      cookieBanner.hidden = accepted || choice === 'declined';
+      if (accepted) loadLinkedInInsight();
+    }
+
+    document.querySelectorAll('[data-cookie-settings]').forEach(function (control) {
+      control.hidden = false;
+      control.addEventListener('click', function () {
+        settingsTrigger = control;
+        cookieBanner.hidden = false;
+        document.getElementById('cookie-title').focus({ preventScroll: true });
+      });
+    });
+    cookieBanner.querySelectorAll('[data-marketing-choice]').forEach(function (control) {
+      control.addEventListener('click', function () {
+        var choice = control.dataset.marketingChoice;
+        try { localStorage.setItem(preferenceKey, choice); } catch (error) { /* Choice applies to this page. */ }
+        applyMarketingChoice(choice);
+        if (settingsTrigger) settingsTrigger.focus({ preventScroll: true });
+        settingsTrigger = null;
+      });
+    });
+    cookieBanner.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && settingsTrigger) {
+        cookieBanner.hidden = true;
+        settingsTrigger.focus({ preventScroll: true });
+        settingsTrigger = null;
+      }
+    });
+    window.addEventListener('storage', function (event) {
+      if (event.key === preferenceKey || event.key === null) applyMarketingChoice(savedMarketingChoice());
+    });
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) applyMarketingChoice(savedMarketingChoice());
+    });
+    applyMarketingChoice(savedMarketingChoice());
+  }
+
   /* Preloader: once per session, never shorter than 700 ms, never longer than 3 s. */
   var pl = document.getElementById('preloader');
   if (pl) {
